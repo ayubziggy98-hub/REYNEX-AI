@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reynex AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="history-drawer" id="history-drawer">
+            <div class="drawer-top">
+                <div class="brand-lockup">
+                    <span class="brand-badge">RX</span>
+                    <div>
+                        <div class="brand-name">Reynex AI</div>
+                        <div class="brand-sub">Workspace Archive</div>
+                    </div>
+                </div>
+                <button class="ghost-btn" onclick="startNewChat()" title="New session">+ New</button>
+            </div>
+
+            <div class="drawer-label">Saved Sessions</div>
+            <div class="session-list" id="recents-list">
+                <div class="session-item active">New session</div>
+            </div>
+        </aside>
+
+        <div class="workspace">
+            <header class="top-bar">
+                <div class="top-left">
+                    <button class="ghost-btn" onclick="toggleDrawer()" title="Toggle history">History</button>
+                    <h1 class="session-title" id="chat-title">New session</h1>
+                </div>
+                <div class="top-right">
+                    <span class="mode-badge" id="active-mode-badge">Reynex Auto</span>
+                    <button class="ghost-btn" onclick="startNewChat()" title="Reset session">Reset</button>
+                </div>
+            </header>
+
+            <main class="stream-area" id="chat-feed">
+                <section class="hero-banner" id="hero-banner">
+                    <div class="hero-kicker">REYNEX ENGINE</div>
+                    <h2 class="hero-title">Unataka kujenga au kuchambua nini leo?</h2>
+                    <div class="starter-grid">
+                        <button class="starter-card" onclick="useStarter('Niandikie API ya Express yenye CRUD ya wanafunzi na uthibitishaji wa msingi')">
+                            <strong>Reynex Code</strong>
+                            <span>Tengeneza Express API au script ya Python</span>
+                        </button>
+                        <button class="starter-card" onclick="useStarter('Eleza hatua za kusanidi VLAN na routing kwenye Cisco Packet Tracer')">
+                            <strong>Reynex Net</strong>
+                            <span>Panga VLAN, subnetting, na routing</span>
+                        </button>
+                        <button class="starter-card" onclick="useStarter('/img futuristic server room with emerald neon lighting and glass racks')">
+                            <strong>Reynex Vision</strong>
+                            <span>Chora picha kwa amri ya /img</span>
+                        </button>
+                    </div>
+                </section>
+
+                <div class="msg-row bot">
+                    <div class="bot-meta">Reynex AI</div>
+                    <div class="bot-text">Karibu kwenye Reynex AI. Uliza kuhusu code, mitandao, hifadhidata, au tumia <code>/img</code> kutengeneza picha.</div>
+                </div>
+            </main>
+
+            <footer class="input-dock">
+                <div class="input-box">
+                    <textarea id="prompt-input" rows="1" placeholder="Uliza Reynex AI au andika /img maelezo ya picha..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendQuery();}"></textarea>
+                    <div class="input-toolbar">
+                        <div class="toolbar-left">
+                            <select id="mode-select" class="select-control" onchange="syncModeBadge()">
+                                <option value="general">Reynex Auto</option>
+                                <option value="coder">Reynex Code</option>
+                                <option value="network">Reynex Net</option>
+                            </select>
+                        </div>
+                        <div class="toolbar-right">
+                            <span class="hint-text">Enter kutuma · Shift+Enter mstari mpya</span>
+                            <button class="run-btn" onclick="sendQuery()" title="Send">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
